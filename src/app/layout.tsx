@@ -63,13 +63,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${rajdhani.variable} ${oxanium.variable} h-full antialiased`}
     >
-      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWZ6MFG5"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
       <body className="min-h-full flex flex-col">
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWZ6MFG5"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
         {children}
       </body>
     </html>
