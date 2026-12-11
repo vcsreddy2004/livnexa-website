@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Rajdhani, Oxanium } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -64,12 +65,21 @@ export default function RootLayout({
       className={`${inter.variable} ${rajdhani.variable} ${oxanium.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWZ6MFG5"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        </script>
+        <Script
+          id="gtm-init"
+          strategy="beforeInteractive"
+        >
+          {`
+            window.dataLayer = window.dataLayer || [];
+          `}
+        </Script>
+
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WWZ6MFG5"
+        />
+
         {children}
       </body>
     </html>
